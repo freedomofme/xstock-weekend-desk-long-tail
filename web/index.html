@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>xStock Weekend Desk</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%232f6df6%22/%3E%3Cpath d=%22M8 21l5-6 4 4 7-9%22 stroke=%22white%22 stroke-width=%223%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css?v={{v}}">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>xStock Weekend Desk</h1>
+    <p class="sub">What your tokenized US stocks are really worth while Wall Street is closed, and what it costs to act on it.</p>
+  </div>
+  <div id="clock" class="clock">Loading session…</div>
+</header>
+
+<div id="banner" class="banner hidden"></div>
+<main>
+  <section id="overview-card" class="card">
+    <div class="card-head">
+      <h2>Solana xStocks right now</h2>
+      <span class="hint">Click a row for the full picture</span>
+    </div>
+    <div class="table-wrap">
+      <table id="overview">
+        <thead><tr>
+          <th>Token</th><th>Onchain price</th><th>Listed share</th>
+          <th id="col-main">Premium</th><th title="Raw token price vs one share: what most dashboards show">Naive</th>
+          <th>Shares per token</th><th>Issuer can</th>
+        </tr></thead>
+        <tbody><tr><td colspan="7" class="muted">Loading…</td></tr></tbody>
+      </table>
+    </div>
+    <div data-attrib="Price and on-chain data powered by"></div>
+    <p class="note">The 20 most-traded xStocks, plus any whose stored multiplier field still shows a pre-split value (tagged <em>split</em>). Onchain prices are per token. Each token stands for <em>multiplier</em> shares, read live from the token's Token-2022 <code>scaledUiAmount</code> extension. The naive column skips that step, which is why it shows reinvested dividends as a premium.</p>
+  </section>
+
+  <section id="detail" class="card hidden">
+    <div class="card-head">
+      <h2 id="d-title">—</h2>
+      <button id="d-close" class="ghost">Close</button>
+    </div>
+    <div id="d-headline" class="headline"></div>
+    <div class="grid2">
+      <div>
+        <h3>What it costs to trade now</h3>
+        <p class="note" id="d-quotes-note">Live Jupiter quotes (nothing is signed or sent).</p>
+        <table id="d-quotes" class="compact"></table>
+      </div>
+      <div>
+        <h3>Where it trades</h3>
+        <p class="note" id="d-disp"></p>
+        <table id="d-pools" class="compact"></table>
+        <div data-attrib="On-chain data powered by"></div>
+      </div>
+    </div>
+    <h3>Has the token called the opening gap before?</h3>
+    <p class="note" id="d-calib-note"></p>
+    <div class="cp-tabs" id="d-cp-tabs"></div>
+    <div class="grid2">
+      <div id="d-scatter" class="chart"></div>
+      <div id="d-stats"></div>
+    </div>
+    <div data-attrib="Token price history (hourly OHLCV) powered by"></div>
+    <h3>Issuer and token risk</h3>
+    <ul id="d-risk" class="risk"></ul>
+    <div data-attrib="Holder data powered by"></div>
+    <h3>Share it as a Solana Action</h3>
+    <p class="note" id="d-blink"></p>
+  </section>
+
+  <section id="wallet-card" class="card">
+    <div class="card-head"><h2>Your positions</h2></div>
+    <p class="note">Connect a Solana wallet (read-only: we only read your public address) or paste any address. We mark each xStock against the last close, the token's own price now, and what selling it all would fetch on Jupiter.</p>
+    <div class="row">
+      <button id="connect">Connect Phantom</button>
+      <input id="addr" placeholder="or paste a Solana address" spellcheck="false">
+      <button id="lookup" class="ghost">Look up</button>
+    </div>
+    <div id="wallet-out"></div>
+    <div data-attrib="Token prices powered by"></div>
+  </section>
+</main>
+
+<footer>
+  <span>Token prices, pools and history: <a href="https://www.coingecko.com/en/api?utm_source=xstock-weekend-desk&amp;utm_medium=referral" target="_blank" rel="noopener">Coingecko API</a>. Executable quotes: Jupiter. Listed-share prices: Yahoo Finance. Mint data and balances: Solana mainnet. Independent project, not affiliated with or endorsed by Coingecko.</span>
+  <span>Not investment advice. History is short; every estimate shows its sample size.</span>
+</footer>
+<script src="/static/app.js?v={{v}}"></script>
+</body>
+</html>
